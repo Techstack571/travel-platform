@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase";
 import { DestinationPhoto } from "@/components/destination-photo";
 import { ArrowIcon } from "@/components/arrow-icon";
@@ -73,6 +73,8 @@ function SearchBox() {
 }
 export default function Home() {
   const [destinations, setDestinations] = useState<Destination[]>(destinationCatalog); const [dbError, setDbError] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const homepageDestinations = ["Dubai", "Bali", "Paris", "Singapore"].map(name => destinations.find(item => item.name.toLowerCase() === name.toLowerCase())).filter((item): item is Destination => Boolean(item));
   for (const item of destinations) if (homepageDestinations.length < 8 && !homepageDestinations.some(current => current.name.toLowerCase() === item.name.toLowerCase())) homepageDestinations.push(item);
   useEffect(() => { let live = true; async function load() {
@@ -83,7 +85,15 @@ export default function Home() {
     if (error) setDbError(true); else setDestinations(mergeDestinations(data ?? []));
   } void load(); return () => { live = false; }; }, []);
   return <main>
-    <header className="site-header"><Link href="/" className="brand" aria-label="TripGo home">trip<span>go</span><b>✳</b></Link><nav><Link href="/flights">Flights</Link><Link href="/hotels">Stays</Link><Link href="/buses">Buses</Link><Link href="/trains">Trains</Link><Link href="/holidays">Holidays</Link><Link href="#destinations">Explore</Link><Link href="/about">About</Link></nav><div className="header-actions"><Link className="signin" href="/login">Sign in</Link><Link className="header-cta" href="/login">Join TripGo <span>↗</span></Link></div></header>
+    <header className="site-header">
+      <Link href="/" className="brand" aria-label="TripGo home">trip<span>go</span><b>✳</b></Link>
+      <nav className="desktop-navigation" aria-label="Main navigation"><Link href="/flights">Flights</Link><Link href="/hotels">Stays</Link><Link href="/buses">Buses</Link><Link href="/trains">Trains</Link><Link href="/holidays">Holidays</Link><Link href="#destinations">Explore</Link><Link href="/about">About</Link></nav>
+      <div className="header-actions"><Link className="signin" href="/login">Sign in</Link><Link className="header-cta" href="/login">Join TripGo <span>↗</span></Link></div>
+      <button ref={mobileMenuButtonRef} className="mobile-menu-toggle" type="button" aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileMenuOpen} aria-controls="tripgo-mobile-navigation" onClick={() => setMobileMenuOpen((open) => !open)}><span/><span/><span/></button>
+      <div id="tripgo-mobile-navigation" className={`mobile-menu${mobileMenuOpen ? " is-open" : ""}`} onKeyDown={(event) => { if (event.key === "Escape") { setMobileMenuOpen(false); mobileMenuButtonRef.current?.focus(); } }}>
+        <nav aria-label="Mobile navigation"><Link href="/flights" onClick={() => setMobileMenuOpen(false)}>Flights</Link><Link href="/hotels" onClick={() => setMobileMenuOpen(false)}>Stays</Link><Link href="/buses" onClick={() => setMobileMenuOpen(false)}>Buses</Link><Link href="/trains" onClick={() => setMobileMenuOpen(false)}>Trains</Link><Link href="/holidays" onClick={() => setMobileMenuOpen(false)}>Holidays</Link><Link href="#destinations" onClick={() => setMobileMenuOpen(false)}>Explore</Link><Link href="/about" onClick={() => setMobileMenuOpen(false)}>About</Link></nav>
+      </div>
+    </header>
     <section className="hero"><div className="hero-image"/><div className="hero-shade"/><div className="hero-content"><div className="eyebrow light"><span>✳</span> MAKE ROOM FOR WONDER</div><h1>Somewhere<br/><em>is calling.</em></h1><p>Little escapes or long-awaited adventures.<br/>Find your next story with TripGo.</p><a className="hero-link" href="#search">Start exploring <span>↓</span></a></div><div className="hero-caption"><span>01 — 04</span><span>COASTLINES · CULTURE · CURIOSITY</span></div></section>
     <div className="search-wrap"><SearchBox /></div>
     <section className="section service-discovery"><div className="section-heading"><div><div className="eyebrow"><span>01</span> MORE WAYS TO GO</div><h2>One trip, <em>many possibilities.</em></h2></div></div><div className="service-links"><Link href="/buses"><b>Bus journeys</b><span>Explore sample routes and seat layouts →</span></Link><Link href="/trains"><b>Train journeys</b><span>Browse illustrative rail schedules →</span></Link><Link href="/holidays"><b>Holiday ideas</b><span>Find a sample itinerary to shape →</span></Link><Link href="/hotel-results?destination=Manali"><b>Mountain stays</b><span>Homestays, hostels, hotels and villas →</span></Link></div></section>

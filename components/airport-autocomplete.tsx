@@ -93,7 +93,6 @@ export function AirportAutocomplete({ label, query, selectedAirport, onQueryChan
             data-selected={selectedAirport?.iata === airport.iata ? "true" : undefined}
             className={activeIndex === index ? "active" : ""}
             onMouseEnter={() => setActiveIndex(index)}
-            onPointerDown={(event) => event.preventDefault()}
             onClick={() => choose(airport)}
           >
             <span className="airport-code-badge">{airport.iata}</span>
