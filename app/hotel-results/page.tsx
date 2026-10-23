@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { Results, PageIntro } from "@/components/results";
+export const instant = false;
+export default async function HotelResults({ searchParams }: PageProps<"/hotel-results">) { const q=await searchParams; const destination=typeof q.destination==="string"?q.destination:""; return <main><header className="simple-header"><Link href="/" className="brand">trip<span>go</span><b>✳</b></Link><nav><Link href="/hotels">Edit search</Link><Link href="/account">My trips</Link></nav></header><div className="page-shell"><PageIntro kicker="SAMPLE STAYS" title={destination ? `A stay in ${destination}.` : "Find your kind of stay."} description="Sample properties to spark ideas. Rates are per night and do not represent live availability."/><Results kind="hotel" destination={destination}/></div></main> }

@@ -1,0 +1,1 @@
+import Link from "next/link"; export default function NotFound(){return <main className="plain-copy"><div className="eyebrow">404 · WRONG TURN?</div><h1>This page took a detour.</h1><p>Let&apos;s get you back to somewhere good.</p><Link className="button-primary" href="/">Back to TripGo →</Link></main>}

@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { Results, PageIntro } from "@/components/results";
+export const instant = false;
+export default async function FlightResults({ searchParams }: PageProps<"/flight-results">) { const q=await searchParams; const destination=typeof q.to==="string"?q.to:""; const origin=typeof q.from==="string"?q.from:""; return <main><header className="simple-header"><Link href="/" className="brand">trip<span>go</span><b>✳</b></Link><nav><Link href="/flights">Edit search</Link><Link href="/account">My trips</Link></nav></header><div className="page-shell"><PageIntro kicker="SAMPLE FLIGHT RESULTS" title={destination ? `Flights to ${destination}.` : "Explore sample flights."} description={`Demo fares · ${origin || "Any origin"} to ${destination || "your destination"}. No live inventory is checked.`}/><Results kind="flight" destination={destination} origin={origin}/></div></main> }
