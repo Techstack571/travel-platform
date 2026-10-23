@@ -35,6 +35,10 @@ The existing public `destinations` table is expected to contain the fields used 
 
 If demo bookings are not already installed, review [the existing migration](./supabase/migrations/202610230001_demo_bookings.sql) and run it manually in **SQL Editor** only after confirming it is appropriate for the project. The app never applies SQL. The migration creates the demo `bookings` table and scoped function; it does not modify authentication or destination tables. Verify the table has RLS enabled and that signed-in users can read only their own records at `/account/bookings`.
 
+The added sample stays `stay-5` through `stay-8` can use the same existing demo-booking table and RLS. To save bookings for those additional stays, review [the optional allow-list update](./supabase/migrations/202610230002_expand_demo_stays.sql) and apply it manually in **SQL Editor**. It only updates the existing `create_demo_booking` function's server-side item/price allow-list and grants; it does not create a table or change policies. Until applied, keep browsing the new properties but demo booking attempts for them will be rejected by the database function. No migration is run automatically by TripGo.
+
+Bus seat choices, train schedules and package itineraries are illustrative client-side demos. They do not create bookings or claim live inventory. The existing authenticated bookings integration remains available for flights and stays.
+
 ## Deployment
 
 Set the same public environment variables in Vercel and set `NEXT_PUBLIC_SITE_URL` to the deployed HTTPS origin. Add the origin and required auth redirect paths to Supabase **Authentication → URL Configuration**. Never expose a service-role key in a browser bundle.

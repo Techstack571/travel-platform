@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { PageIntro } from "@/components/results";
+import { MobilitySearch } from "@/components/mobility-search";
+export default function TrainsPage(){return <main><header className="simple-header"><Link href="/" className="brand">trip<span>go</span><b>✳</b></Link><nav><Link href="/flights">Flights</Link><Link href="/buses">Buses</Link><Link href="/holidays">Holidays</Link></nav></header><div className="page-shell"><PageIntro kicker="RAIL JOURNEYS · SAMPLE DATA" title="Take the scenic route." description="Explore illustrative train schedules and sample class fares. This is not connected to a rail operator and does not show live availability or issue tickets."/><MobilitySearch kind="train"/><p className="offer-disclaimer">For real rail schedules, seat availability and ticketing, verify details with the official rail operator.</p></div></main>}

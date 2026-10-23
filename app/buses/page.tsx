@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { PageIntro } from "@/components/results";
+import { MobilitySearch } from "@/components/mobility-search";
+import { popularBusRoutes } from "@/lib/mobility-data";
+export default function BusesPage(){return <main><header className="simple-header"><Link href="/" className="brand">trip<span>go</span><b>✳</b></Link><nav><Link href="/flights">Flights</Link><Link href="/hotels">Stays</Link><Link href="/trains">Trains</Link></nav></header><div className="page-shell"><PageIntro kicker="BUS TRAVEL · DEMO" title="The road is part of the trip." description="Browse illustrative routes and sample seat maps. Operators, schedules, availability and fares are not live or bookable."/><MobilitySearch kind="bus"/><h2 className="subheading">Routes to get you started</h2><div className="route-chips">{popularBusRoutes.map(r=><Link key={r.from} href={`/bus-results?${new URLSearchParams({from:r.from,to:r.to})}`}><b>{r.from} → {r.to}</b><span>{r.note}</span></Link>)}</div><p className="offer-disclaimer">All route and operator details are examples for product demonstration only.</p></div></main>}
