@@ -11,3 +11,58 @@
 .destination-photo>img,.detail-hero>img{object-fit:cover}.destination-photo{overflow:hidden}.detail-hero{position:relative;background:#d6e0d6}.hero-image{background-image:url('https://images.unsplash.com/photo-1755611532271-4ac09b51f2bc?auto=format&fit=crop&w=2000&q=85')}.editorial-image{background-image:url('https://images.unsplash.com/photo-1752153417364-2e41ffac2db3?auto=format&fit=crop&w=1400&q=85')}
 
 .destination-card-link{display:block;color:inherit}
+
+.search-wrap{max-width:1240px;margin:24px auto 42px;position:relative;z-index:2;padding:0 20px}
+.search-wrap .search-box{border:1px solid var(--line);border-radius:14px;padding:22px 24px 20px;box-shadow:0 18px 50px #1f382315}
+.search-wrap .search-tabs{gap:28px;margin-bottom:20px}
+.search-wrap .search-tabs button{display:inline-flex;align-items:center;gap:8px;padding:0 3px 13px;font-weight:600}
+.search-wrap .search-tabs button span:first-child{font-size:16px;color:var(--orange)}
+.search-wrap .search-tabs span{margin:0}
+.search-box-secondary{padding:2px 0 0}
+.flight-search-form{display:grid;gap:18px}
+.flight-search-options{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.flight-trip-type{display:flex;align-items:center;gap:5px;border:0;padding:0;margin:0}
+.flight-trip-type legend{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.flight-trip-type label{display:flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid transparent;border-radius:999px;color:var(--muted);font-size:12px;cursor:pointer}
+.flight-trip-type label.selected{border-color:#f2d6c9;background:#fff6f1;color:var(--ink);font-weight:700}
+.flight-trip-type input{accent-color:var(--orange);margin:0}
+.flight-nonstop{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;cursor:pointer}
+.flight-nonstop input{width:16px;height:16px;accent-color:var(--orange)}
+.flight-search-grid{display:grid;grid-template-columns:minmax(250px,2fr) minmax(145px,1fr) minmax(145px,1fr) minmax(190px,1.2fr);gap:11px;align-items:stretch}
+.flight-route-fields{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:11px;min-width:0}
+.flight-field,.flight-traveller-picker>summary{min-width:0;min-height:74px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:7px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.35px}
+.flight-field input,.flight-traveller-picker>summary{color:var(--ink)}
+.flight-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;font:600 15px Arial,Helvetica,sans-serif;letter-spacing:0;color:var(--ink)}
+.flight-field input[type=date]{font-size:13px}
+.flight-field:focus-within,.flight-traveller-picker[open]>summary{border-color:#e89b78;box-shadow:0 0 0 3px #ed70441a}
+.flight-field.is-disabled{background:#f6f6f3;color:#a4aaa4}
+.flight-field.is-disabled input{opacity:.55;cursor:not-allowed}
+.flight-swap{position:absolute;z-index:1;left:50%;top:50%;width:32px;height:32px;transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;background:white;color:var(--orange);font-size:18px;line-height:1;box-shadow:0 2px 7px #18322112;cursor:pointer}
+.flight-swap:hover{border-color:var(--orange);background:#fff8f4}
+.flight-traveller-picker{position:relative;min-width:0}
+.flight-traveller-picker>summary{list-style:none;cursor:pointer}
+.flight-traveller-picker>summary::-webkit-details-marker{display:none}
+.flight-traveller-picker>summary span{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.35px}
+.flight-traveller-picker>summary strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.flight-traveller-popover{position:absolute;z-index:5;top:calc(100% + 8px);right:0;width:min(310px,90vw);padding:16px;border:1px solid var(--line);border-radius:11px;background:white;box-shadow:0 16px 42px #18322120}
+.flight-passenger-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #eeeee9;color:var(--ink);font-size:12px}
+.flight-stepper{display:flex;align-items:center;gap:12px}
+.flight-stepper button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--orange);font-size:18px;line-height:1;cursor:pointer}
+.flight-stepper button:disabled{color:#b7bcb7;background:#f7f7f4;cursor:not-allowed}
+.flight-stepper output{min-width:14px;text-align:center;font-weight:700}
+.flight-cabin-select{display:flex;flex-direction:column;gap:7px;padding-top:14px;color:var(--muted);font-size:10px;font-weight:700}
+.flight-cabin-select select{height:42px;padding:0 10px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);font-size:12px}
+.flight-search-error{margin:0;color:#a53928;font-size:12px}
+.flight-search-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:3px}
+.flight-search-footer p{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:10px}
+.flight-demo-dot{width:7px;height:7px;border-radius:50%;background:#e7a06d}
+.flight-search-submit{min-width:190px;min-height:48px;border-radius:8px;font-size:13px}
+.flight-standalone-card{margin-top:25px;padding:22px;border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 16px 44px #1f382312}
+.flight-standalone-card .flight-search-grid{grid-template-columns:minmax(250px,2fr) minmax(145px,1fr) minmax(145px,1fr) minmax(190px,1.2fr)}
+.flight-standalone-card .flight-search-footer{margin-top:2px}
+@media(max-width:1000px){.flight-search-grid,.flight-standalone-card .flight-search-grid{grid-template-columns:1fr 1fr}.flight-route-fields{grid-column:1/-1}.flight-traveller-picker{min-width:0}}
+@media(max-width:600px){.search-wrap{margin:12px auto 30px;padding:0 14px}.search-wrap .search-box{padding:16px 14px;border-radius:12px}.search-wrap .search-tabs{gap:0;justify-content:space-between;overflow-x:auto}.search-wrap .search-tabs button{gap:5px;padding-inline:2px;font-size:11px;white-space:nowrap}.search-wrap .search-tabs button span:first-child{font-size:14px}.flight-search-form{gap:14px}.flight-search-options{align-items:flex-start;flex-direction:column;gap:8px}.flight-trip-type label{padding:8px 10px;font-size:11px}.flight-search-grid,.flight-standalone-card .flight-search-grid{grid-template-columns:1fr;gap:9px}.flight-route-fields{grid-column:auto;grid-template-columns:1fr;gap:9px}.flight-field,.flight-traveller-picker>summary{min-height:66px;padding:10px 12px}.flight-field input{font-size:14px}.flight-swap{position:static;justify-self:end;transform:none;margin:-3px 10px;width:30px;height:30px}.flight-traveller-popover{right:0;width:100%}.flight-search-footer{align-items:stretch;flex-direction:column}.flight-search-footer p{line-height:1.5}.flight-search-submit{width:100%;min-width:0}.flight-standalone-card{padding:15px;border-radius:12px}}
+
+.airport-autocomplete{position:relative;z-index:1;min-width:0;width:100%}.airport-autocomplete.is-open{z-index:30}.airport-autocomplete .flight-field{height:100%}.airport-autocomplete .flight-field input{font-size:14px}.airport-autocomplete-list{position:absolute;z-index:40;top:calc(100% + 7px);left:0;width:max(100%,min(370px,calc(100vw - 48px)));max-width:calc(100vw - 32px);max-height:310px;overflow-y:auto;margin:0;padding:5px;list-style:none;border:1px solid #e4e5df;border-radius:11px;background:#fff;box-shadow:0 18px 44px #18322124;overscroll-behavior:contain}.airport-autocomplete-list li{margin:0;padding:0}.airport-autocomplete-list li>button{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:10px;border:0;border-radius:7px;background:#fff;text-align:left;cursor:pointer}.airport-autocomplete-list li.active>button,.airport-autocomplete-list li>button:hover{background:#fff5f0}.airport-code-badge{display:grid;flex:0 0 48px;min-height:34px;place-items:center;border:1px solid #dce4df;border-radius:6px;background:#f1f5f2;color:#294d43;font-size:11px;font-weight:800;letter-spacing:.4px}.airport-suggestion-copy{display:grid;min-width:0;gap:4px}.airport-suggestion-city{display:flex;align-items:center;gap:7px;min-width:0;color:var(--ink);font-size:12px;font-weight:700}.airport-suggestion-city>span{color:var(--muted);font-size:9px;font-weight:600}.airport-suggestion-name{display:block;max-width:100%;overflow:hidden;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}.airport-no-results{padding:18px 12px!important;color:var(--muted);font-size:11px;line-height:1.6}.flight-route-fields:has(.airport-autocomplete.is-open){z-index:10}
+@media(max-width:600px){.airport-autocomplete-list{width:100%;max-width:100%;max-height:min(280px,45vh)}.airport-autocomplete-list li>button{padding:9px}.airport-suggestion-name{font-size:10px}}
+.airport-autocomplete-list li{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:7px;cursor:pointer}.airport-autocomplete-list li.active,.airport-autocomplete-list li:hover{background:#fff5f0}.airport-autocomplete-list li[data-selected=true] .airport-code-badge{border-color:#ed7044;background:#fff6f1}

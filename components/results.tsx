@@ -3,9 +3,9 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { flights, hotels, money } from "@/lib/travel-data";
 
-export function Results({ kind, destination, origin }: { kind: "flight" | "hotel"; destination?: string; origin?: string }) {
+export function Results({ kind, destination, origin, initialNonstop = false }: { kind: "flight" | "hotel"; destination?: string; origin?: string; initialNonstop?: boolean }) {
   const [sort, setSort] = useState("recommended"); const [max, setMax] = useState(60000);
-  const [nonstop, setNonstop] = useState(false); const [airline, setAirline] = useState(""); const [departure, setDeparture] = useState(""); const [amenity, setAmenity] = useState(""); const [property, setProperty] = useState("");
+  const [nonstop, setNonstop] = useState(initialNonstop); const [airline, setAirline] = useState(""); const [departure, setDeparture] = useState(""); const [amenity, setAmenity] = useState(""); const [property, setProperty] = useState("");
   const rows = useMemo(() => kind === "flight"
     ? flights.filter(f => (!destination || f.to.toLowerCase().includes(destination.toLowerCase())) && (!origin || f.from.toLowerCase().includes(origin.toLowerCase())) && f.price <= max && (!nonstop || !f.stops) && (!airline || f.airline === airline) && (!departure || (departure === "morning" ? Number(f.depart.slice(0, 2)) < 12 : departure === "afternoon" ? Number(f.depart.slice(0, 2)) >= 12 && Number(f.depart.slice(0, 2)) < 18 : Number(f.depart.slice(0, 2)) >= 18)))
       .sort((a, b) => sort === "price" ? a.price - b.price : sort === "departure" ? a.depart.localeCompare(b.depart) : 0)
