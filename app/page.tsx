@@ -1,69 +1,177 @@
-import Image from "next/image";
+
+"use client";
+
+import { useState } from "react";
+
+const destinations = [
+  { city: "Dubai", country: "UAE", emoji: "🏙️" },
+  { city: "Bali", country: "Indonesia", emoji: "🏝️" },
+  { city: "Paris", country: "France", emoji: "🗼" },
+  { city: "Singapore", country: "Singapore", emoji: "🌆" },
+];
 
 export default function Home() {
+  const [tab, setTab] = useState<"flights" | "hotels">("flights");
+  const [from, setFrom] = useState("Bengaluru");
+  const [to, setTo] = useState("Dubai");
+  const [date, setDate] = useState("");
+  const [guests, setGuests] = useState("1");
+
+  function handleSearch() {
+    if (!to.trim() || !date) {
+      alert("Please enter a destination and travel date.");
+      return;
+    }
+
+    alert(
+      `${tab === "flights" ? "Flight" : "Hotel"} search\n` +
+      `Destination: ${to}\nDate: ${date}\nGuests: ${guests}`
+    );
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="flex items-center justify-between border-b bg-white px-6 py-5 md:px-12">
+        <a href="/" className="text-2xl font-black tracking-tight text-blue-700">
+          trip<span className="text-orange-500">go</span>
+        </a>
+        <nav className="flex gap-5 text-sm font-medium">
+          <a href="#search" className="hover:text-blue-700">Flights</a>
+          <a href="#search" className="hover:text-blue-700">Hotels</a>
+          <a href="#destinations" className="hover:text-blue-700">Explore</a>
+        </nav>
+      </header>
+
+      <section className="bg-gradient-to-r from-blue-950 to-blue-700 px-6 py-16 text-white md:px-12 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 font-semibold text-orange-300">
+            YOUR NEXT ADVENTURE STARTS HERE
           </p>
+          <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
+            Travel more. Worry less.
+          </h1>
+          <p className="mt-5 max-w-xl text-blue-100">
+            Discover destinations, compare options and plan your next trip
+            with one simple travel platform.
+          </p>
+
+          <div id="search" className="mt-10 rounded-2xl bg-white p-5 text-slate-900 shadow-xl md:p-7">
+            <div className="mb-6 flex gap-3">
+              <button
+                onClick={() => setTab("flights")}
+                className={`rounded-full px-5 py-2 font-semibold ${
+                  tab === "flights"
+                    ? "bg-blue-700 text-white"
+                    : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                ✈ Flights
+              </button>
+              <button
+                onClick={() => setTab("hotels")}
+                className={`rounded-full px-5 py-2 font-semibold ${
+                  tab === "hotels"
+                    ? "bg-blue-700 text-white"
+                    : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                🏨 Hotels
+              </button>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {tab === "flights" && (
+                <label className="text-sm font-medium">
+                  From
+                  <input
+                    value={from}
+                    onChange={(e) => setFrom(e.target.value)}
+                    placeholder="Departure city"
+                    className="mt-2 w-full rounded-lg border p-3 outline-none focus:border-blue-600"
+                  />
+                </label>
+              )}
+
+              <label className="text-sm font-medium">
+                {tab === "flights" ? "To" : "Destination"}
+                <input
+                  value={to}
+                  onChange={(e) => setTo(e.target.value)}
+                  placeholder="Where do you want to go?"
+                  className="mt-2 w-full rounded-lg border p-3 outline-none focus:border-blue-600"
+                />
+              </label>
+
+              <label className="text-sm font-medium">
+                {tab === "flights" ? "Departure date" : "Check-in date"}
+                <input
+                  type="date"
+                  min={new Date().toLocaleDateString("en-CA")}
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  className="mt-2 w-full rounded-lg border p-3 outline-none focus:border-blue-600"
+                />
+              </label>
+
+              <label className="text-sm font-medium">
+                {tab === "flights" ? "Travellers" : "Guests"}
+                <select
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  className="mt-2 w-full rounded-lg border bg-white p-3 outline-none focus:border-blue-600"
+                >
+                  <option value="1">1 person</option>
+                  <option value="2">2 people</option>
+                  <option value="3">3 people</option>
+                  <option value="4">4 people</option>
+                  <option value="5">5 people</option>
+                </select>
+              </label>
+            </div>
+
+            <button
+              onClick={handleSearch}
+              className="mt-6 w-full rounded-xl bg-orange-500 px-6 py-4 font-bold text-white transition hover:bg-orange-600 md:w-auto"
+            >
+              Search {tab === "flights" ? "Flights" : "Hotels"} →
+            </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section id="destinations" className="mx-auto max-w-6xl px-6 py-16 md:px-12">
+        <h2 className="text-3xl font-bold">Explore popular destinations</h2>
+        <p className="mt-3 text-slate-600">
+          Get inspired for your next getaway.
+        </p>
+
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {destinations.map((destination) => (
+            <button
+              key={destination.city}
+              onClick={() => {
+                setTo(destination.city);
+                document.getElementById("search")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+              }}
+              className="rounded-2xl border bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+            >
+              <div className="text-4xl">{destination.emoji}</div>
+              <h3 className="mt-4 text-xl font-bold">{destination.city}</h3>
+              <p className="mt-1 text-sm text-slate-500">{destination.country}</p>
+              <p className="mt-4 text-sm font-semibold text-blue-700">
+                Explore destination →
+              </p>
+            </button>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="border-t bg-white px-6 py-8 text-center text-sm text-slate-500">
+        © {new Date().getFullYear()} TripGo. Your journey starts here.
+        <p className="mt-2">Travel booking demo — sample data only.</p>
+      </footer>
+    </main>
   );
 }
