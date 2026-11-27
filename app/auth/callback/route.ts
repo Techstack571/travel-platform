@@ -8,18 +8,30 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
 
   if (!code) {
-    return NextResponse.redirect(new URL("/login?auth_error=callback", origin));
+    const recovery = searchParams.get("type") === "recovery" || next === "/reset-password";
+    return NextResponse.redirect(new URL(`/auth/error?kind=${recovery ? "recovery" : "link"}`, origin));
   }
 
   const supabase = await createSupabaseServerClient();
   if (!supabase) {
-    return NextResponse.redirect(new URL("/login?auth_error=callback", origin));
+    return NextResponse.redirect(new URL("/auth/error?kind=link", origin));
   }
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  let error: { message: string } | null = null;
+  try {
+    ({ error } = await supabase.auth.exchangeCodeForSession(code));
+  } catch {
+    return NextResponse.redirect(new URL("/auth/error?kind=link", origin));
+  }
   if (error) {
-    return NextResponse.redirect(new URL("/login?auth_error=callback", origin));
+    const recovery = searchParams.get("type") === "recovery" || next === "/reset-password";
+    return NextResponse.redirect(new URL(`/auth/error?kind=${recovery ? "recovery" : "link"}`, origin));
   }
 
+  if (searchParams.get("type") === "signup") {
+    const verified = new URL("/auth/verified", origin);
+    verified.searchParams.set("next", next);
+    return NextResponse.redirect(verified);
+  }
   return NextResponse.redirect(new URL(next, origin));
 }

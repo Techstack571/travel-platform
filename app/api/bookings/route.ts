@@ -7,6 +7,7 @@ export async function POST(request: Request) {
   if (!supabase) return NextResponse.json({ error: "Booking service is not configured. Set up Supabase to create demo records." }, { status: 503 });
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in to save a demo booking." }, { status: 401 });
+  if (!user.email_confirmed_at) return NextResponse.json({ error: "Verify your email before saving a demo booking." }, { status: 403 });
   let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "Request must contain valid JSON." }, { status: 400 }); }
   if (!body || typeof body !== "object") return NextResponse.json({ error: "Invalid booking details." }, { status: 400 });

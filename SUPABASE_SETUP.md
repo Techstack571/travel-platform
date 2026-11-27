@@ -15,6 +15,19 @@ Browsing and sample flight/hotel searches work without Supabase. Email authentic
 3. Keep the Supabase **Authentication → Email Templates → Magic Link** template using `{{ .ConfirmationURL }}` for this app's current link-based flow. The default subject is `Your sign-in link`; you can customize the subject/body without changing the flow as long as the template retains that confirmation URL. There is no need to edit the template for the default flow.
 4. In **Authentication → URL Configuration**, set **Site URL** to exactly `http://localhost:3000`. Add `http://localhost:3000/auth/callback` to **Redirect URLs**. The callback is passed as `emailRedirectTo`; add the deployed `https://your-domain/auth/callback` URL when deploying. The callback exchanges Supabase's PKCE code and only redirects to a same-origin path; external redirect values fall back to `/account`.
 
+## TripGo account registration and recovery
+
+- Registration uses Supabase Email Auth with a password, then requires email confirmation. Keep **Allow new users to sign up** and **Confirm email** enabled. Set the **Confirm signup** email template to use its standard `{{ .ConfirmationURL }}` and keep the callback URL in the allowed Redirect URLs above.
+- The sign-in screen supports magic links and password sign-in through Supabase Email Auth. The project’s live provider setting could not be verified from this repository; password sign-in displays a generic failure if unavailable. Supabase Email Auth must allow password sign-in for the password form to work.
+- Password recovery also returns through `/auth/callback` and then opens `/reset-password`. Keep the same local and deployed callback URLs allowed. The app uses generic recovery messages so the form does not confirm whether an email is registered.
+- Account routes require an authenticated, email-confirmed user. The account pages read the signed-in user's profile through RLS and update only the profile columns granted in the migration.
+
+### Optional profile migration
+
+Review `supabase/migrations/202611270001_profiles.sql` against the live database before applying it manually. This repository contains no profile-table schema, but the connected Supabase database was not inspectable here. Apply only if `public.profiles` does not already exist or after adapting the SQL to its actual shape. The migration adds the profile table, owner-only RLS policies, a trigger to create profiles for new Auth users, and a backfill for existing users. It does not run automatically. Do not run it against production without reviewing the existing table and policies first.
+
+Profile image upload is not enabled because this project has no configured Supabase Storage bucket or upload policy. The profile UI leaves that field unavailable. Saved travellers and recent searches are placeholders and do not display invented records.
+
 ### Numeric code option
 
 Supabase can send a numeric code instead, but this is a separate template-driven flow. To switch, edit the Magic Link template to display `{{ .Token }}` rather than relying on `{{ .ConfirmationURL }}`, and change the TripGo form back to collect the code and call `verifyOtp({ email, token, type: "email" })`. Do not expect the current link-oriented UI to accept a number, or expect the default link template to send one. The app currently chooses the default link flow so it matches a fresh Supabase project without template changes.

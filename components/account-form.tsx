@@ -6,7 +6,7 @@ import { getSafeRedirectPath } from "@/lib/safe-redirect";
 
 const RESEND_DELAY_SECONDS = 60;
 
-export function AccountForm({ initialError = "" }: { initialError?: string }) {
+export function AccountForm({ initialError = "", next = "/account" }: { initialError?: string; next?: string }) {
   const [email, setEmail] = useState("");
   const [linkRequested, setLinkRequested] = useState(false);
   const [resendSeconds, setResendSeconds] = useState(0);
@@ -31,9 +31,13 @@ export function AccountForm({ initialError = "" }: { initialError?: string }) {
       setError("Authentication is not configured. Add the Supabase URL and publishable key to .env.local.");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) || normalizedEmail.length > 254) {
+      setError("Enter a valid email address.");
+      return;
+    }
 
     const callbackUrl = new URL("/auth/callback", window.location.origin);
-    callbackUrl.searchParams.set("next", getSafeRedirectPath(new URLSearchParams(window.location.search).get("next")));
+    callbackUrl.searchParams.set("next", getSafeRedirectPath(next));
 
     setBusy(true);
     try {
@@ -42,7 +46,7 @@ export function AccountForm({ initialError = "" }: { initialError?: string }) {
         options: { emailRedirectTo: callbackUrl.toString() },
       });
       if (requestError) {
-        setError(`Supabase could not request a sign-in link: ${requestError.message}`);
+        setError("We could not send a sign-in link right now. Check the address and try again shortly.");
         return;
       }
       setEmail(normalizedEmail);
@@ -72,7 +76,7 @@ export function AccountForm({ initialError = "" }: { initialError?: string }) {
     <form className="account-form" onSubmit={requestLink}>
       {linkRequested && <p className="otp-destination">A sign-in link was requested for <strong>{email}</strong>. Open it in this browser to finish signing in.</p>}
       {!linkRequested && <label htmlFor="email">Email address
-        <input id="email" name="email" type="email" autoComplete="email" autoCapitalize="none" value={email} onChange={(event) => setEmail(event.target.value)} required />
+          <input id="email" name="email" type="email" autoComplete="email" autoCapitalize="none" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} required />
       </label>}
       <button className="button-primary" type="submit" disabled={busy || (linkRequested && resendSeconds > 0)}>
         {busy ? "Requesting link…" : linkRequested ? resendSeconds > 0 ? `Resend in ${resendSeconds}s` : "Resend sign-in link →" : "Email me a sign-in link →"}
